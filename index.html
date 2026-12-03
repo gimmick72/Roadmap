@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4-Week Roadmap: AI & Agentic Workflow + Cloud Security</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Thai & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Mermaid.js for Diagram Rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Thai"', 'Inter', 'sans-serif'],
+                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+                    },
+                    colors: {
+                        brand: {
+                            burgundy: '#4A1525',
+                            crimson: '#7A1C38',
+                            gold: '#D97706',
+                            amber: '#F59E0B',
+                            slate: '#0F172A',
+                            card: '#1E293B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.1);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.4);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(217, 119, 6, 0.7);
+        }
+        .mermaid svg {
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto;
+        }
+        .node-box {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .node-box:hover {
+            transform: translateY(-2px);
+        }
+        .node-active {
+            ring-width: 2px;
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.35);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-[#0B0F19] dark:text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Top Navigation & Header -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-[#0B0F19]/85 border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <!-- Title & Badge -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#7A1C38] to-amber-600 flex items-center justify-center text-white shadow-lg shadow-rose-950/30 shrink-0">
+                        <i class="fa-solid fa-diagram-project text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                                AI & Agentic Workflow + Cloud Security
+                            </h1>
+                            <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30">
+                                4-Week Study Plan
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                            แผนการศึกษาเชิงสถาปัตยกรรมและการวางระบบ (วันละ 1 ชั่วโมง • เน้นการออกแบบ Diagram & Governance)
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Controls & Overall Progress -->
+                <div class="flex items-center gap-3 self-end md:self-auto">
+                    <button id="resetProgressBtn" title="รีเซ็ตความคืบหน้าทั้งหมด" class="px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span class="hidden sm:inline">รีเซ็ต</span>
+                    </button>
+                    <button id="themeToggle" aria-label="สลับโหมดสี" class="p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                        <i id="themeIcon" class="fa-solid fa-sun"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Overall Progress Bar -->
+            <div class="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800/80">
+                <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5">
+                    <div class="flex items-center gap-4">
+                        <span class="font-medium text-slate-700 dark:text-slate-300">
+                            <i class="fa-solid fa-chart-line text-amber-500 mr-1.5"></i>ความคืบหน้าภาพรวม: <strong id="progressPercent" class="text-amber-600 dark:text-amber-400">0%</strong>
+                        </span>
+                        <span class="text-slate-500 dark:text-slate-400 hidden sm:inline">
+                            (<span id="completedCount">0</span> / <span id="totalCount">0</span> หัวข้อ)
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+                        <span><i class="fa-regular fa-clock mr-1 text-rose-500"></i>รวม 28 ชม. (1 ชม./วัน)</span>
+                    </div>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div id="overallProgressBar" class="h-full bg-gradient-to-r from-[#7A1C38] via-rose-600 to-amber-500 transition-all duration-500 rounded-full" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Top Strategy Cards: 45/15 Rule & Gemini AI Pro Tips -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <!-- 45/15 Rule Card -->
+            <div class="lg:col-span-5 rounded-2xl p-5 bg-gradient-to-br from-[#3D1120] to-[#1E1424] text-white border border-rose-900/50 shadow-md relative overflow-hidden">
+                <div class="absolute -right-6 -bottom-6 opacity-10 text-8xl">
+                    <i class="fa-solid fa-stopwatch"></i>
+                </div>
+                <div class="flex items-center gap-2 text-amber-400 text-xs font-semibold uppercase tracking-wider mb-1.5">
+                    <i class="fa-solid fa-bolt"></i> กฎการเรียน 1 ชั่วโมงต่อวัน
+                </div>
+                <h2 class="text-lg font-bold mb-2">สูตร 45 / 15 นาที สำหรับสายวางระบบ</h2>
+                <div class="space-y-2 text-sm text-rose-100/90">
+                    <div class="flex items-start gap-2.5">
+                        <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-xs font-bold shrink-0 mt-0.5">45 นาที</span>
+                        <p>ศึกษา Concept อ่านบทความสถาปัตยกรรม และวิเคราะห์ Case Study โดยเน้นคำถาม <em>"ทำไมต้องออกแบบแบบนี้"</em></p>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <span class="px-2 py-0.5 rounded bg-rose-500/30 text-rose-200 font-mono text-xs font-bold shrink-0 mt-0.5">15 นาที</span>
+                        <p><strong>ลงมือวาด Diagram</strong> หรือเขียนสรุป Flow สั้น ๆ ด้วยภาษาตัวเองทุกวัน เพื่อเปลี่ยนทฤษฎีเป็นภาพจำ</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gemini AI Pro Companion Card -->
+            <div class="lg:col-span-7 rounded-2xl p-5 bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center gap-2 text-amber-600 dark:text-amber-400 text-xs font-semibold uppercase tracking-wider">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> ใช้สิทธิ์ Google AI Pro ให้คุ้มค่า
+                    </div>
+                    <span class="text-xs text-slate-400">เครื่องมือเร่งสปีดการเรียนรู้</span>
+                </div>
+                <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-3">แนวทางใช้ Gemini ช่วยติวและตรวจ Diagram</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+                        <div class="font-semibold text-rose-700 dark:text-rose-400 mb-1 flex items-center gap-1.5">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i> Deep Research
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">
+                            สั่งค้นคว้า Case Study การวางระบบ AI Agent หรือ Cloud Misconfiguration ล่าสุดมาสรุปก่อนเริ่มวาดผัง
+                        </p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+                        <div class="font-semibold text-amber-600 dark:text-amber-400 mb-1 flex items-center gap-1.5">
+                            <i class="fa-solid fa-table-columns"></i> Canvas & Mermaid
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">
+                            โยนโค้ด Mermaid หรือสเปกที่ร่างไว้ลง Canvas ให้ช่วยจับจุดคอขวด (Bottleneck) และจุดรั่วไหลของข้อมูล
+                        </p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+                        <div class="font-semibold text-emerald-600 dark:text-emerald-400 mb-1 flex items-center gap-1.5">
+                            <i class="fa-solid fa-user-shield"></i> Custom Gems
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">
+                            สร้าง Gem บทบาท <em>"Security Architect"</em> คอยตั้งคำถามท้าทาย Diagram ของคุณในทุกสุดสัปดาห์
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Tabs (Weeks 1-4 + Interactive Capstone Sandbox) -->
+        <nav aria-label="เลือกสัปดาห์การเรียน" class="flex flex-wrap gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <button onclick="switchTab('week1')" id="tab-week1" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-[#7A1C38] text-white shadow-sm">
+                <span>สัปดาห์ที่ 1</span>
+                <span class="hidden md:inline text-xs opacity-85 font-normal">• Agentic Architecture</span>
+                <span id="badge-week1" class="ml-1 px-1.5 py-0.5 text-[11px] rounded-md bg-black/25">0/4</span>
+            </button>
+            <button onclick="switchTab('week2')" id="tab-week2" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50">
+                <span>สัปดาห์ที่ 2</span>
+                <span class="hidden md:inline text-xs opacity-75 font-normal">• Guardrails & Governance</span>
+                <span id="badge-week2" class="ml-1 px-1.5 py-0.5 text-[11px] rounded-md bg-slate-200 dark:bg-slate-800">0/4</span>
+            </button>
+            <button onclick="switchTab('week3')" id="tab-week3" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50">
+                <span>สัปดาห์ที่ 3</span>
+                <span class="hidden md:inline text-xs opacity-75 font-normal">• Cloud Security & IAM</span>
+                <span id="badge-week3" class="ml-1 px-1.5 py-0.5 text-[11px] rounded-md bg-slate-200 dark:bg-slate-800">0/4</span>
+            </button>
+            <button onclick="switchTab('week4')" id="tab-week4" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50">
+                <span>สัปดาห์ที่ 4</span>
+                <span class="hidden md:inline text-xs opacity-75 font-normal">• Security for Agents</span>
+                <span id="badge-week4" class="ml-1 px-1.5 py-0.5 text-[11px] rounded-md bg-slate-200 dark:bg-slate-800">0/4</span>
+            </button>
+            <button onclick="switchTab('sandbox')" id="tab-sandbox" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/40 hover:bg-amber-500/20 ml-auto">
+                <i class="fa-solid fa-sitemap"></i>
+                <span>ต้นแบบ Capstone Architecture (Interactive)</span>
+            </button>
+        </nav>
+
+        <!-- Dynamic Week Content Container -->
+        <div id="weekContentArea"></div>
+
+        <!-- Capstone Interactive Sandbox Section (Hidden by default) -->
+        <div id="sandboxContentArea" class="hidden space-y-6">
+            <div class="rounded-2xl p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+                    <div>
+                        <span class="px-2.5 py-1 text-xs font-semibold rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400">
+                            Capstone Blueprint • สัปดาห์ที่ 4
+                        </span>
+                        <h2 class="text-xl font-bold text-slate-900 dark:text-white mt-2">
+                            ต้นแบบสถาปัตยกรรม: Secure Enterprise AI Agent
+                        </h2>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                            คลิกที่แต่ละส่วนประกอบ (Node) ในแผนภาพด้านล่าง เพื่อดูรายละเอียดการออกแบบ Agentic Workflow ควบคู่กับการควบคุมความปลอดภัย Cloud & IAM
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
+                            <span class="w-2 h-2 rounded-full bg-rose-500"></span> Security Boundary
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                            <span class="w-2 h-2 rounded-full bg-amber-500"></span> Agentic Layer
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Interactive Architecture Diagram Grid + Inspector Panel -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+                    <!-- Left: Interactive Architecture Flow -->
+                    <div class="lg:col-span-8 space-y-4">
+                        <!-- Trust Zone 1: Edge & Identity -->
+                        <div class="p-4 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-950/50">
+                            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center justify-between">
+                                <span><i class="fa-solid fa-shield-halved text-emerald-500 mr-1.5"></i>Zone 1: Identity & Edge Perimeter (Zero Trust)</span>
+                                <span>TLS 1.3 In-Transit</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+                                <button onclick="selectNode('user')" id="node-user" class="node-box text-left p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-amber-500">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-xs font-semibold text-slate-400">01 • Actor</span>
+                                        <i class="fa-solid fa-user text-slate-500"></i>
+                                    </div>
+                                    <div class="font-bold text-sm text-slate-900 dark:text-white">Employee / User</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ส่งคำสั่งผ่าน Web / Chat UI</div>
+                                </button>
+
+                                <button onclick="selectNode('iam')" id="node-iam" class="node-box text-left p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-500/40 hover:border-emerald-400">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">02 • IAM / OAuth</span>
+                                        <i class="fa-solid fa-key text-emerald-500"></i>
+                                    </div>
+                                    <div class="font-bold text-sm text-slate-900 dark:text-white">Scoped Token (OBO)</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ยืนยันตัวตน & ส่งต่อสิทธิ์เฉพาะบุคคล</div>
+                                </button>
+
+                                <button onclick="selectNode('guardrails')" id="node-guardrails" class="node-box text-left p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-rose-500/40 hover:border-rose-400">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-xs font-semibold text-rose-600 dark:text-rose-400">03 • Control Plane</span>
+                                        <i class="fa-solid fa-filter text-rose-500"></i>
+                                    </div>
+                                    <div class="font-bold text-sm text-slate-900 dark:text-white">Input/Output Guardrails</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">กัน Prompt Injection & PII Masking</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Flow Arrow -->
+                        <div class="flex justify-center text-slate-400 text-sm">
+                            <i class="fa-solid fa-arrow-down-long"></i>
+                        </div>
+
+                        <!-- Trust Zone 2: Agentic Core (Private VPC) -->
+                        <div class="p-4 rounded-xl border-2 border-amber-500/40 bg-amber-500/5 dark:bg-amber-950/10">
+                            <div class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-3 flex items-center justify-between">
+                                <span><i class="fa-solid fa-network-wired mr-1.5"></i>Zone 2: Private VPC — Agentic Orchestration</span>
+                                <span>No Public Internet</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <button onclick="selectNode('orchestrator')" id="node-orchestrator" class="node-box text-left p-4 rounded-xl bg-white dark:bg-slate-900 border border-amber-500/50 hover:border-amber-400">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-xs font-semibold text-amber-600 dark:text-amber-400">04 • Reasoning & Planning</span>
+                                        <i class="fa-solid fa-brain text-amber-500"></i>
+                                    </div>
+                                    <div class="font-bold text-sm text-slate-900 dark:text-white">Supervisor / Planner Agent</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">แตกงานย่อย เลือก Tool และคุมลูปการทำงานไม่ให้เกินงบ</div>
+                                </button>
+
+                                <button onclick="selectNode('hitl')" id="node-hitl" class="node-box text-left p-4 rounded-xl bg-white dark:bg-slate-900 border border-rose-500/50 hover:border-rose-400">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-xs font-semibold text-rose-600 dark:text-rose-400">05 • Governance Gate</span>
+                                        <i class="fa-solid fa-hand text-rose-500"></i>
+                                    </div>
+                                    <div class="font-bold text-sm text-slate-900 dark:text-white">Human-in-the-Loop (HITL)</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">พักรอคนกดอนุมัติก่อนเรียก Action ที่แก้ไขข้อมูลสำคัญ</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Flow Arrow -->
+                        <div class="flex justify-center text-slate-400 text-sm">
+                            <i class="fa-solid fa-arrow-down-long"></i>
+                        </div>
+
+                        <!-- Trust Zone 3: Data, Tools & Observability -->
+                        <div class="p-4 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-950/50">
+                            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center justify-between">
+                                <span><i class="fa-solid fa-database text-sky-500 mr-1.5"></i>Zone 3: Tools, Data Layer & Audit</span>
+                                <span>Encrypted At-Rest (KMS)</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <button onclick="selectNode('mcp')" id="node-mcp" class="node-box text-left p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-sky-500/40 hover:border-sky-400">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-xs font-semibold text-sky-600 dark:text-sky-400">06 • Tool Integration</span>
+                                        <i class="fa-solid fa-plug text-sky-500"></i>
+                                    </div>
+                                    <div class="font-bold text-sm text-slate-900 dark:text-white">MCP Server & APIs</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">เชื่อมต่อระบบภายนอกด้วย Least Privilege</div>
+                                </button>
+
+                                <button onclick="selectNode('vectordb')" id="node-vectordb" class="node-box text-left p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-purple-500/40 hover:border-purple-400">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-xs font-semibold text-purple-600 dark:text-purple-400">07 • RAG Memory</span>
+                                        <i class="fa-solid fa-layer-group text-purple-500"></i>
+                                    </div>
+                                    <div class="font-bold text-sm text-slate-900 dark:text-white">Vector DB (Doc ACL)</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">กรองสิทธิ์ระดับเอกสาร ป้องกันข้อมูลข้ามแผนก</div>
+                                </button>
+
+                                <button onclick="selectNode('audit')" id="node-audit" class="node-box text-left p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-400/50 hover:border-amber-400">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">08 • SecOps & Secrets</span>
+                                        <i class="fa-solid fa-file-shield text-amber-500"></i>
+                                    </div>
+                                    <div class="font-bold text-sm text-slate-900 dark:text-white">Audit Log & Secrets Mgr</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">เก็บ Trace การตัดสินใจ & หมุนเวียน Key</div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Inspector Details Panel -->
+                    <div class="lg:col-span-4">
+                        <div id="nodeInspector" class="sticky top-28 rounded-2xl p-5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 h-full flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-2 text-xs font-semibold text-amber-600 dark:text-amber-400 uppercase tracking-wider mb-2">
+                                    <i class="fa-solid fa-circle-info"></i> รายละเอียดเชิงสถาปัตยกรรม
+                                </div>
+                                <h3 id="inspectorTitle" class="text-lg font-bold text-slate-900 dark:text-white">
+                                    04 • Supervisor / Planner Agent
+                                </h3>
+                                <span id="inspectorTag" class="inline-block mt-1 px-2.5 py-0.5 text-xs rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">
+                                    สัปดาห์ที่ 1 & 2 • Orchestration
+                                </span>
+                                <p id="inspectorDesc" class="text-sm text-slate-600 dark:text-slate-300 mt-4 leading-relaxed">
+                                    ทำหน้าที่เป็นสมองส่วนกลาง รับเป้าหมายจากผู้ใช้มาแตกเป็นงานย่อย (Task Decomposition) ตัดสินใจว่าจะส่งต่อให้ Worker ตัวไหนหรือเรียกใช้ Tool ใด พร้อมตรวจสอบผลลัพธ์ก่อนตอบกลับ
+                                </p>
+
+                                <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800">
+                                    <h4 class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-2">
+                                        <i class="fa-solid fa-lock mr-1"></i> จุดควบคุมความปลอดภัย (Security Controls)
+                                    </h4>
+                                    <ul id="inspectorControls" class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                                        <li class="flex items-start gap-2">
+                                            <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                                            <span>จำกัดจำนวนรอบสูงสุด (Max Iterations) ป้องกัน Infinite Loop ผลาญงบประมาณ</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                                            <span>รันภายใน Private VPC ไม่เปิด Endpoint สู่สาธารณะโดยตรง</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+                                <i class="fa-regular fa-lightbulb text-amber-500 mr-1"></i>
+                                <strong>โจทย์วาด Diagram:</strong> ลองวาด Sequence Diagram แสดงการส่งต่อ Token ตั้งแต่จุด 01 ถึง 07 ใน Draw.io
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-5 mt-10 text-center text-xs text-slate-500 dark:text-slate-400">
+        <div class="max-w-7xl mx-auto px-4">
+            ออกแบบเพื่อการเรียนรู้สายวางระบบและสถาปัตยกรรม • บันทึกความคืบหน้าอัตโนมัติบนเบราว์เซอร์ของคุณ
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 font-medium text-sm shadow-xl">
+            <i class="fa-solid fa-circle-check text-emerald-400 dark:text-slate-900"></i>
+            <span id="toastMessage">คัดลอกโค้ด Mermaid สำหรับ Notion เรียบร้อยแล้ว!</span>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. Curriculum Data (Weeks 1 to 4) ---
+        const roadmapData = {
+            week1: {
+                weekNum: 1,
+                title: "สัปดาห์ที่ 1: AI & Agentic Workflow Architecture",
+                subtitle: "เข้าใจกลไกการทำงานเบื้องหลังระบบ AI ยุคใหม่ แยกแยะรูปแบบการออกแบบ Agent และเข้าใจการเชื่อมต่อกับระบบภายนอก",
+                hours: "7 ชั่วโมง (จันทร์-อาทิตย์)",
+                deliverableTitle: "Multi-Agent Sequence Diagram (1 ระบบ)",
+                deliverableDesc: "เลือกโจทย์ระบบ 1 อย่าง (เช่น ระบบคัดกรองและตอบกลับคำร้องลูกค้า) แล้วเขียน Sequence Diagram แสดงลำดับการรับคำสั่ง การส่งต่อระหว่าง Agent และการเรียกใช้ฐานข้อมูล",
+                geminiTip: "เปิด Canvas แล้วโยนโค้ด Mermaid.js ของ Sequence Diagram ที่คุณออกแบบ ให้ Gemini ช่วยวิจารณ์จุดที่อาจเกิดคอขวด (Bottleneck) หรือลูปไม่รู้จบ",
+                tasks: [
+                    {
+                        id: "w1_t1",
+                        day: "จันทร์ - อังคาร (2 ชม.)",
+                        topic: "Workflow vs. Agentic System & แกนกลางของ Agent",
+                        subtopics: [
+                            "แยกความต่างระหว่าง Deterministic Workflow (ลอจิกตายตัว If-Else / Chain) กับ Autonomous Agent (วางแผนและเลือกเส้นทางเอง)",
+                            "เข้าใจ 4 องค์ประกอบหลัก: Reasoning Engine (LLM), Memory (Short-term vs Long-term Vector), Planning (CoT, ReAct) และ Tool Use"
+                        ]
+                    },
+                    {
+                        id: "w1_t2",
+                        day: "พุธ - พฤหัสบดี (2 ชม.)",
+                        topic: "Agentic Design Patterns (รูปแบบการวางโครงสร้าง)",
+                        subtopics: [
+                            "Router Pattern: ตัวคัดแยกเจตนา (Intent Classification) เพื่อส่งต่อให้ Agent เฉพาะทาง",
+                            "Planner-Executor & Supervisor Pattern: แตกเป้าหมายเป็นงานย่อย มีหัวหน้าทีมคุมและสั่งแก้ (Reflection Loop)"
+                        ]
+                    },
+                    {
+                        id: "w1_t3",
+                        day: "ศุกร์ (1 ชม.)",
+                        topic: "Tool Integration & Model Context Protocol (MCP)",
+                        subtopics: [
+                            "การออกแบบ Schema ของ Function Calling / REST API ให้ AI อ่านเข้าใจและเรียกใช้ได้แม่นยำ",
+                            "แนวคิดของ MCP (Model Context Protocol) ในฐานะมาตรฐานกลางเชื่อม AI เข้ากับแหล่งข้อมูลและเครื่องมือภายนอก"
+                        ]
+                    },
+                    {
+                        id: "w1_t4",
+                        day: "เสาร์ - อาทิตย์ (2 ชม.)",
+                        topic: "🎯 ลงมือทำ Deliverable: เขียน Sequence Diagram ระบบ Multi-Agent",
+                        subtopics: [
+                            "วาด Sequence Diagram แสดงการไหลของข้อมูลตั้งแต่ User -> Router/Supervisor -> Worker Agent -> Tool/DB",
+                            "ใช้ Gemini Canvas ตรวจสอบจุดเชื่อมต่อ API และความชัดเจนของ Flow"
+                        ]
+                    }
+                ],
+                resources: [
+                    { name: "Anthropic Engineering Blog", detail: "บทความ Building Effective Agents (อธิบาย Workflow vs Agent ชัดที่สุด)", tag: "บทความหลัก" },
+                    { name: "DeepLearning.AI", detail: "คอร์สสั้น AI Agents in LangGraph / Multi AI Agent Systems with crewAI", tag: "คอร์สฟรี" },
+                    { name: "Model Context Protocol Docs", detail: "หัวข้อ Architecture Overview (modelcontextprotocol.io)", tag: "เอกสารมาตรฐาน" },
+                    { name: "YouTube: ByteByteGo", detail: "คลิปอธิบาย AI Agents และ RAG Architecture แบบ Animation", tag: "วิดีโอสรุป" }
+                ],
+                mermaidCode: `flowchart LR
+    subgraph W1_T1 ["1. Workflow vs Agentic System"]
+        T1A["Deterministic Workflow<br/>• ลอจิกตายตัว If-Else / Chain"]
+        T1B["Autonomous Agent<br/>• วางแผนและเลือก Tool เอง"]
+        T1C["แกนกลาง Agent<br/>• LLM, Memory (Short/Long)<br/>• Planning (CoT/ReAct), Tool Use"]
+        T1A --> T1B --> T1C
+    end
+
+    subgraph W1_T2 ["2. Agentic Design Patterns"]
+        T2A["Router Pattern<br/>• คัดแยกเจตนาส่งต่อ Agent"]
+        T2B["Planner-Executor<br/>• แตกงานย่อยแล้วลงมือทำ"]
+        T2C["Supervisor / Orchestrator<br/>• คุมภาพรวม ตรวจแก้ Reflection"]
+        T2A --- T2B --- T2C
+    end
+
+    subgraph W1_T3 ["3. Tool Integration & MCP"]
+        T3A["Function Calling & API<br/>• ออกแบบ Schema ให้ AI เรียกใช้"]
+        T3B["MCP (Model Context Protocol)<br/>• มาตรฐานกลางเชื่อมข้อมูล/เครื่องมือ"]
+        T3A --> T3B
+    end
+
+    W1_T1 ==> W1_T2 ==> W1_T3`
+            },
+            week2: {
+                weekNum: 2,
+                title: "สัปดาห์ที่ 2: Guardrails, Control Plane & AI Governance",
+                subtitle: "ออกแบบจุดควบคุมความเสี่ยง กำหนดขอบเขตการตัดสินใจของ AI และวางระบบตรวจสอบย้อนหลังให้พร้อมใช้งานระดับองค์กร",
+                hours: "7 ชั่วโมง (จันทร์-อาทิตย์)",
+                deliverableTitle: "Flowchart จุดพักอนุมัติ (HITL) และ Guardrails",
+                deliverableDesc: "นำ Diagram จากสัปดาห์ที่ 1 มาอัปเกรด เพิ่มชั้นของ Input/Output Guardrails จุดพักรอคนอนุมัติ (Approval Gate) และจุดบันทึก Audit Log ลงไปใน Flowchart",
+                geminiTip: "สร้าง Gem บทบาท 'AI Governance Reviewer' คอยตั้งคำถามท้าทาย Diagram ของคุณ เช่น 'ถ้าผู้ใช้แอบใส่คำสั่งลบข้อมูลในช่องแชท ระบบจะหยุดยั้งตรงไหน?'",
+                tasks: [
+                    {
+                        id: "w2_t1",
+                        day: "จันทร์ - อังคาร (2 ชม.)",
+                        topic: "ความเสี่ยงเฉพาะตัวของระบบ Agentic AI",
+                        subtopics: [
+                            "Prompt Injection (Direct & Indirect): การถูกหลอกให้ทำนอกคำสั่งผ่านแชทหรือเอกสารที่ไปดึงมา",
+                            "Excessive Agency & Cost Explosion: การได้สิทธิ์เกินหน้าที่ และการวนลูปเรียก API ผลาญ Token เกินงบ"
+                        ]
+                    },
+                    {
+                        id: "w2_t2",
+                        day: "พุธ - พฤหัสบดี (2 ชม.)",
+                        topic: "การออกแบบ Guardrails & Human-in-the-Loop (HITL)",
+                        subtopics: [
+                            "Input/Output Guardrails: การกรองคำสั่งต้องห้าม การปิดบังข้อมูลส่วนบุคคล (PII Masking) และตรวจ Structured Output",
+                            "Human-in-the-Loop: แบ่งระดับความเสี่ยง Action (Read = อัตโนมัติ, Write/อนุมัติ/ส่งอีเมล = รอคนกดยืนยัน)"
+                        ]
+                    },
+                    {
+                        id: "w2_t3",
+                        day: "ศุกร์ (1 ชม.)",
+                        topic: "Observability, Audit Log & Evaluation",
+                        subtopics: [
+                            "การเก็บ Trace & Audit Log (บันทึกทีละขั้นว่า Agent รับ Input อะไร คิดอย่างไร เรียก Tool ตัวไหน)",
+                            "เกณฑ์ประเมินผลระบบ Agent: Task Completion Rate และ Tool Selection Accuracy"
+                        ]
+                    },
+                    {
+                        id: "w2_t4",
+                        day: "เสาร์ - อาทิตย์ (2 ชม.)",
+                        topic: "🎯 ลงมือทำ Deliverable: อัปเกรด Flowchart เพิ่ม Guardrails & HITL",
+                        subtopics: [
+                            "เพิ่ม Decision Node ใน Flowchart เพื่อแยก Action ที่ทำอัตโนมัติออกจาก Action ที่ต้องรอ Human Approval",
+                            "ระบุจุดดักจับ PII Masking และจุดส่งข้อมูลเข้า Audit Log"
+                        ]
+                    }
+                ],
+                resources: [
+                    { name: "OWASP Top 10 for LLM", detail: "โฟกัสหัวข้อ Prompt Injection, Insecure Output Handling และ Excessive Agency", tag: "มาตรฐานความปลอดภัย" },
+                    { name: "Google SAIF & NIST AI RMF", detail: "กรอบการกำกับดูแลความเสี่ยงและแนวทาง Secure AI Framework", tag: "Governance" },
+                    { name: "LangSmith / Arize Phoenix Docs", detail: "ดูโครงสร้างการเก็บ LLM Tracing, Audit Log และหน้าตา Dashboard ประเมินผล", tag: "Observability" }
+                ],
+                mermaidCode: `flowchart LR
+    subgraph W2_T1 ["1. ความเสี่ยงเฉพาะของ Agentic AI"]
+        R1A["Prompt Injection<br/>• ถูกหลอกให้ทำนอกคำสั่ง (Direct/Indirect)"]
+        R1B["Excessive Agency & Loop<br/>• สิทธิ์เกินหน้าที่ / วนลูปผลาญ Token"]
+        R1A --- R1B
+    end
+
+    subgraph W2_T2 ["2. Guardrails & Control Plane"]
+        G1A["Input / Output Guardrails<br/>• กรองคำสั่งต้องห้าม, PII Masking<br/>• ตรวจ Structured Output"]
+        G1B["Human-in-the-Loop (HITL)<br/>• จุดพักอนุมัติงานเสี่ยงสูง<br/>• แยก Read อัตโนมัติ vs Write/อนุมัติ"]
+        G1A --> G1B
+    end
+
+    subgraph W2_T3 ["3. Observability & Evaluation"]
+        O1A["Trace & Audit Log<br/>• บันทึก Input, เหตุผล, Tool ที่เรียก"]
+        O1B["Evaluation Metrics<br/>• Task Completion, Tool Accuracy"]
+        O1A --> O1B
+    end
+
+    W2_T1 ==> W2_T2 ==> W2_T3`
+            },
+            week3: {
+                weekNum: 3,
+                title: "สัปดาห์ที่ 3: Cloud Security & IAM Foundations",
+                subtitle: "เข้าใจโครงสร้างความปลอดภัยบนคลาวด์ การจัดการสิทธิ์แบบรัดกุม และการปกป้องข้อมูลที่ AI ต้องเข้าถึง",
+                hours: "7 ชั่วโมง (จันทร์-อาทิตย์)",
+                deliverableTitle: "Cloud Architecture Diagram + Trust Boundary",
+                deliverableDesc: "วาด Cloud Architecture Diagram วางตำแหน่งของ AI Agent, ฐานข้อมูล และ API Gateway พร้อมระบุขอบเขต Trust Boundary และสิทธิ์ IAM ของแต่ละส่วน",
+                geminiTip: "ใช้ Deep Research สั่งสรุป 'Top 5 Cloud Misconfigurations ที่พบบ่อยในการ Deploy ระบบ AI' เพื่อนำมาสร้างเป็น Checklist ไว้ตรวจงานของตัวเอง",
+                tasks: [
+                    {
+                        id: "w3_t1",
+                        day: "จันทร์ - อังคาร (2 ชม.)",
+                        topic: "Shared Responsibility Model & Zero Trust",
+                        subtopics: [
+                            "เส้นแบ่งความรับผิดชอบระหว่าง CSP กับองค์กร ในระดับ IaaS, PaaS, SaaS และ Managed AI (Vertex AI / Bedrock)",
+                            "หลักการ Zero Trust (Never Trust, Always Verify) และการแบ่งส่วนเครือข่าย VPC / Private Endpoint"
+                        ]
+                    },
+                    {
+                        id: "w3_t2",
+                        day: "พุธ - พฤหัสบดี (2 ชม.)",
+                        topic: "Identity and Access Management (IAM)",
+                        subtopics: [
+                            "หลักการ Least Privilege (ให้สิทธิ์น้อยที่สุดเท่าที่จำเป็นต้องใช้จริงเท่านั้น)",
+                            "ความต่างของ Human Identity กับ Machine Identity (Service Account / IAM Role) และการใช้ Short-lived Token"
+                        ]
+                    },
+                    {
+                        id: "w3_t3",
+                        day: "ศุกร์ (1 ชม.)",
+                        topic: "Data Protection & Secrets Management",
+                        subtopics: [
+                            "การเข้ารหัสข้อมูล Encryption at Rest (ใน Storage/DB) และ Encryption in Transit (TLS)",
+                            "การจัดการความลับด้วย Secrets Manager / KMS เพื่อไม่ให้ API Key หลุดอยู่ในโค้ดหรือ Log"
+                        ]
+                    },
+                    {
+                        id: "w3_t4",
+                        day: "เสาร์ - อาทิตย์ (2 ชม.)",
+                        topic: "🎯 ลงมือทำ Deliverable: วาด Cloud Architecture + Trust Boundary",
+                        subtopics: [
+                            "วาดผัง Infrastructure แยกโซน Public Edge, Private VPC และ Data Layer",
+                            "กำกับชื่อ IAM Role และจุดเข้ารหัส KMS/Secrets Manager ลงในแผนภาพ"
+                        ]
+                    }
+                ],
+                resources: [
+                    { name: "AWS Skill Builder", detail: "คอร์สฟรี AWS Cloud Practitioner (โมดูล Security) & AWS Security Fundamentals", tag: "คอร์สฟรี" },
+                    { name: "Google Cloud Skills Boost", detail: "หมวด Cloud Security Fundamentals (เน้นเรื่อง IAM, VPC และ KMS)", tag: "คอร์สฟรี" },
+                    { name: "Cloudflare Learning Center", detail: "บทความสรุป Zero Trust Architecture อ่านเข้าใจง่ายและมีภาพประกอบชัดเจน", tag: "บทความสรุป" },
+                    { name: "CSA Cloud Controls Matrix", detail: "กรอบมาตรฐานการควบคุมความปลอดภัยบนคลาวด์", tag: "มาตรฐานสากล" }
+                ],
+                mermaidCode: `flowchart LR
+    subgraph W3_T1 ["1. Shared Responsibility & Zero Trust"]
+        C1A["Shared Responsibility Model<br/>• แยกความรับผิดชอบ CSP vs องค์กร<br/>• เทียบ IaaS / PaaS / SaaS / Managed AI"]
+        C1B["Zero Trust & Network<br/>• Never Trust, Always Verify<br/>• VPC, Segmentation, Private Endpoint"]
+        C1A --> C1B
+    end
+
+    subgraph W3_T2 ["2. IAM & Least Privilege"]
+        I1A["Least Privilege<br/>• ให้สิทธิ์น้อยที่สุดเท่าที่จำเป็น"]
+        I1B["Human vs Machine Identity<br/>• User vs Service Account / IAM Role<br/>• Short-lived Token แทน Secret ถาวร"]
+        I1A --> I1B
+    end
+
+    subgraph W3_T3 ["3. Data Protection & Secrets"]
+        D1A["Encryption<br/>• At-Rest (จัดเก็บ) & In-Transit (TLS)"]
+        D1B["Secrets Manager & KMS<br/>• เก็บ API Key / Credential ให้ปลอดภัย"]
+        D1A --- D1B
+    end
+
+    W3_T1 ==> W3_T2 ==> W3_T3`
+            },
+            week4: {
+                weekNum: 4,
+                title: "สัปดาห์ที่ 4: Security for AI Agents & Capstone Project",
+                subtitle: "ผสานความรู้เรื่อง Agentic Workflow เข้ากับ Cloud Security เพื่อออกแบบสถาปัตยกรรมระบบที่ปลอดภัยและตรวจสอบได้จริง",
+                hours: "7 ชั่วโมง (จันทร์-อาทิตย์)",
+                deliverableTitle: "ชุดเอกสารออกแบบระบบ Secure AI Agent ฉบับสมบูรณ์",
+                deliverableDesc: "ออกแบบสถาปัตยกรรมระบบ AI Agent ในองค์กร 1 ระบบ (เช่น ระบบตรวจสอบสัญญาและสรุปความเสี่ยง) พร้อม System Architecture, DFD, Threat Modeling 3 เคส และ Security Checklist",
+                geminiTip: "อัปโหลด Diagram และเอกสารสรุปทั้งหมดเข้าแชทเดียวกัน (ใช้จุดเด่น 1 ล้านโทเค็น) ให้ Gemini จำลองเป็น Tech Lead และ Security Architect เพื่อซักถามและช่วยเกลาคำอธิบาย",
+                tasks: [
+                    {
+                        id: "w4_t1",
+                        day: "จันทร์ - อังคาร (2 ชม.)",
+                        topic: "Non-Human Identity & RAG Document-Level Security",
+                        subtopics: [
+                            "Scoped Access / On-Behalf-Of (OBO): คุมสิทธิ์ของ Agent ให้เข้าถึงข้อมูลได้ไม่เกินสิทธิ์ของผู้ใช้ที่สั่งงาน",
+                            "Document-Level Access Control ใน Vector Database: ป้องกันพนักงานแผนกหนึ่งถาม AI แล้วดึงความลับอีกแผนกมาตอบ"
+                        ]
+                    },
+                    {
+                        id: "w4_t2",
+                        day: "พุธ (1 ชม.)",
+                        topic: "รวมร่างสถาปัตยกรรมโปรเจกต์จบ (System Architecture + DFD)",
+                        subtopics: [
+                            "เขียน System Architecture Diagram และ Data Flow Diagram (DFD) ที่รวมทั้ง Agentic Layer, Guardrails และ Cloud IAM"
+                        ]
+                    },
+                    {
+                        id: "w4_t3",
+                        day: "พฤหัสบดี - ศุกร์ (2 ชม.)",
+                        topic: "Threat Modeling ด้วยกรอบ STRIDE (จำลอง 3 สถานการณ์)",
+                        subtopics: [
+                            "วิเคราะห์จุดเสี่ยงบน DFD ตามหลัก STRIDE (เช่น API Key หลุด, ข้อมูลลับรั่วผ่าน Prompt, Agent เรียก API ผิดพลาด)",
+                            "ระบุมาตรการป้องกัน (Mitigation Controls) ลงในจุดเชื่อมต่อของ Diagram"
+                        ]
+                    },
+                    {
+                        id: "w4_t4",
+                        day: "เสาร์ - อาทิตย์ (2 ชม.)",
+                        topic: "🏆 Final Deliverable: สรุปเอกสารสเปกสถาปัตยกรรม 1-2 หน้า",
+                        subtopics: [
+                            "รวบรวม Diagram ทั้งหมดพร้อม Security Checklist เป็นเอกสารพร้อมใช้นำเสนอทีม Dev/Security หรือใส่ Portfolio"
+                        ]
+                    }
+                ],
+                resources: [
+                    { name: "Microsoft & Google Cloud Security Blog", detail: "ค้นหาบทความ Securing AI Agents และ Non-Human Identity Management", tag: "บทความเจาะลึก" },
+                    { name: "OWASP Threat Dragon", detail: "เครื่องมือและตัวอย่างการทำ Threat Modeling บน Data Flow Diagram", tag: "เครื่องมือฟรี" },
+                    { name: "แท็บ Capstone Sandbox ด้านบน", detail: "คลิกดูต้นแบบสถาปัตยกรรม 8 จุดเชื่อมต่อเพื่อใช้เป็นแนวทางร่างโปรเจกต์จบ", tag: "ต้นแบบในเว็บนี้" }
+                ],
+                mermaidCode: `flowchart LR
+    subgraph W4_T1 ["1. Identity & Access สำหรับ AI Agents"]
+        A1A["Scoped Access / On-Behalf-Of<br/>• สิทธิ์ของ Agent ไม่เกินสิทธิ์ผู้ใช้จริง<br/>• เลี่ยงการใช้สิทธิ์ Admin รวม"]
+    end
+
+    subgraph W4_T2 ["2. RAG Security & Threat Modeling"]
+        T1A["Document-Level Access Control<br/>• กรองสิทธิ์เอกสารใน Vector DB<br/>• กันข้อมูลข้ามแผนกรั่วไหล"]
+        T1B["Threat Modeling (STRIDE)<br/>• วิเคราะห์จุดเสี่ยงใน Architecture & DFD<br/>• จำลอง 3 เคสในโปรเจกต์ Capstone"]
+        T1A --> T1B
+    end
+
+    subgraph W4_OUT ["🎯 ผลลัพธ์จบโปรแกรม"]
+        F1A["เอกสารออกแบบระบบสมบูรณ์<br/>• Architecture + DFD + Security Checklist<br/>• พร้อมใช้คุยกับทีม Dev/Sec หรือทำพอร์ต"]
+    end
+
+    W4_T1 ==> W4_T2 ==> W4_OUT`
+            }
+        };
+
+        // --- 2. Capstone Interactive Sandbox Nodes Data ---
+        const sandboxNodes = {
+            user: {
+                title: "01 • Employee / User Interface",
+                tag: "จุดเริ่มต้นของคำสั่ง (Entry Point)",
+                desc: "ผู้ใช้งานส่งคำสั่งหรือคำถามผ่านหน้าเว็บหรือแชทบอทขององค์กร ในมุมมองการออกแบบระบบ จุดนี้ถือเป็น Untrusted Input ที่ต้องผ่านการยืนยันตัวตนและการตรวจสอบความถูกต้องเสมอก่อนเข้าสู่ระบบภายใน",
+                controls: [
+                    "บังคับยืนยันตัวตนผ่าน SSO (Single Sign-On) และ MFA ก่อนใช้งาน",
+                    "สื่อสารผ่านโปรโตคอล HTTPS (TLS 1.3) เพื่อเข้ารหัสข้อมูลระหว่างส่ง (Encryption in Transit)"
+                ]
+            },
+            iam: {
+                title: "02 • IAM & Scoped Token (On-Behalf-Of)",
+                tag: "สัปดาห์ที่ 3 & 4 • Identity & Least Privilege",
+                desc: "แทนที่จะให้ AI Agent ถือสิทธิ์ Admin กลางของระบบ ระบบจะออก Short-lived Token แบบ On-Behalf-Of (OBO) เพื่อส่งต่อสิทธิ์ตามตัวตนของผู้ใช้คนนั้น ๆ ทำให้ Agent เข้าถึงข้อมูลได้ไม่เกินสิทธิ์ที่ผู้ใช้มีจริง",
+                controls: [
+                    "ใช้หลัก Least Privilege จำกัด Scope ของ Token เฉพาะงานที่ร้องขอ",
+                    "ใช้ Token อายุสั้น (Short-lived Credentials) ลดความเสี่ยงหากถูกดักจับ"
+                ]
+            },
+            guardrails: {
+                title: "03 • Input / Output Guardrails",
+                tag: "สัปดาห์ที่ 2 • AI Control Plane",
+                desc: "ด่านคัดกรองสองทาง ขาเข้าช่วยตรวจจับการโจมตีแบบ Prompt Injection และปิดบังข้อมูลส่วนบุคคล (PII Masking) ก่อนส่งให้โมเดล ขาออกช่วยตรวจสอบว่าคำตอบไม่เปิดเผยข้อมูลต้องห้ามและตรงตามรูปแบบที่กำหนด",
+                controls: [
+                    "บล็อกคำสั่งที่พยายามหลอกให้ AI ลืมกติกา (Jailbreak / Prompt Injection)",
+                    "ทำ PII Redaction ปิดบังเลขบัตรประชาชนหรือข้อมูลลูกค้าก่อนส่งไปยัง LLM"
+                ]
+            },
+            orchestrator: {
+                title: "04 • Supervisor / Planner Agent",
+                tag: "สัปดาห์ที่ 1 & 2 • Agentic Core",
+                desc: "สมองส่วนกลางที่ทำหน้าที่วิเคราะห์เป้าหมาย แตกเป็นงานย่อย (Task Decomposition) ตัดสินใจเลือกใช้เครื่องมือ (Tools) และตรวจสอบความถูกต้องของผลลัพธ์ (Reflection) ก่อนสรุปส่งคืนให้ผู้ใช้",
+                controls: [
+                    "กำหนด Max Iterations และ Token Budget ป้องกัน Agent วนลูปไม่รู้จบ",
+                    "ติดตั้งภายใน Private VPC ไม่เปิดให้เข้าถึงจากอินเทอร์เน็ตสาธารณะโดยตรง"
+                ]
+            },
+            hitl: {
+                title: "05 • Human-in-the-Loop (HITL) Gate",
+                tag: "สัปดาห์ที่ 2 • AI Governance",
+                desc: "จุดพักควบคุมการตัดสินใจ แบ่งระดับความเสี่ยงของคำสั่ง หากเป็นเพียงการอ่านข้อมูล (Read-only) ให้ทำงานอัตโนมัติได้ แต่หากเป็นการแก้ไขฐานข้อมูล ส่งอีเมลภายนอก หรืออนุมัติรายการสำคัญ ระบบจะหยุดรอให้คนกดยืนยัน",
+                controls: [
+                    "แยก Policy ชัดเจนระหว่าง Low-Risk Action (Auto) และ High-Risk Action (Approval Required)",
+                    "มีปุ่ม Kill Switch ให้ผู้ดูแลระบบระงับการทำงานของ Agent ได้ทันทีเมื่อพบความผิดปกติ"
+                ]
+            },
+            mcp: {
+                title: "06 • MCP Server & Enterprise APIs",
+                tag: "สัปดาห์ที่ 1 & 3 • Tool Integration",
+                desc: "ตัวกลางมาตรฐาน (Model Context Protocol) ที่ช่วยให้ Agent เชื่อมต่อกับระบบงานภายนอก เช่น ERP, CRM หรือ Ticketing System ได้อย่างเป็นระเบียบ โดยแต่ละ MCP Server จะถูกจำกัดสิทธิ์เฉพาะหน้าที่ของตนเอง",
+                controls: [
+                    "ตรวจสอบ Schema และ Parameter ทุกครั้งก่อนรันคำสั่ง API ป้องกัน Injection",
+                    "แยก Service Account ของแต่ละ Tool ไม่ใช้สิทธิ์ปะปนกัน"
+                ]
+            },
+            vectordb: {
+                title: "07 • Vector Database (Document-Level ACL)",
+                tag: "สัปดาห์ที่ 4 • Secure RAG Memory",
+                desc: "คลังความรู้ระยะยาวขององค์กรสำหรับทำ RAG จุดสำคัญคือต้องแนบ Metadata สิทธิ์การเข้าถึง (Access Control List) ไปกับข้อมูลทุกชิ้น เพื่อให้การค้นหาดึงเฉพาะเอกสารที่ผู้ใช้คนนั้นมีสิทธิ์อ่านเท่านั้น",
+                controls: [
+                    "ทำ Document-Level Filtering ตามสิทธิ์แผนกหรือตำแหน่งของผู้ใช้ก่อนส่ง Context ให้ LLM",
+                    "เข้ารหัสข้อมูลขณะจัดเก็บ (Encryption at Rest) ด้วยกุญแจจาก KMS"
+                ]
+            },
+            audit: {
+                title: "08 • Audit Log & Secrets Manager",
+                tag: "สัปดาห์ที่ 2 & 3 • Observability & Secrets",
+                desc: "ระบบบันทึกประวัติการทำงานทั้งหมด (Traceability) ว่าใครสั่งอะไร Agent คิดอย่างไร และเรียก Tool ไหนไปบ้าง รวมถึงคลังจัดเก็บ API Key และรหัสผ่านอย่างปลอดภัยแยกออกจากโค้ดและไฟล์คอนฟิก",
+                controls: [
+                    "เก็บ Immutable Audit Log สำหรับตรวจสอบย้อนหลังเมื่อเกิดเหตุผิดปกติ (Incident Response)",
+                    "ดึง API Key ผ่าน Secrets Manager และตั้งค่าหมุนเวียนกุญแจอัตโนมัติ (Key Rotation)"
+                ]
+            }
+        };
+
+        // --- 3. State Management ---
+        let currentTab = 'week1';
+        let completedTasks = JSON.parse(localStorage.getItem('ai_sec_roadmap_progress')) || {};
+
+        // Initialize Mermaid
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: document.documentElement.classList.contains('dark') ? 'dark' : 'default',
+            securityLevel: 'loose',
+            fontFamily: '"Noto Sans Thai", Inter, sans-serif'
+        });
+
+        // --- 4. Render Functions ---
+        function updateProgressUI() {
+            let total = 0;
+            let completed = 0;
+
+            Object.keys(roadmapData).forEach(weekKey => {
+                const weekTasks = roadmapData[weekKey].tasks;
+                let weekCompleted = 0;
+                weekTasks.forEach(t => {
+                    total++;
+                    if (completedTasks[t.id]) {
+                        completed++;
+                        weekCompleted++;
+                    }
+                });
+                const badge = document.getElementById(`badge-${weekKey}`);
+                if (badge) {
+                    badge.textContent = `${weekCompleted}/${weekTasks.length}`;
+                }
+            });
+
+            const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+            document.getElementById('progressPercent').textContent = `${percent}%`;
+            document.getElementById('completedCount').textContent = completed;
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('overallProgressBar').style.width = `${percent}%`;
+        }
+
+        function toggleTask(taskId) {
+            completedTasks[taskId] = !completedTasks[taskId];
+            if (!completedTasks[taskId]) {
+                delete completedTasks[taskId];
+            }
+            localStorage.setItem('ai_sec_roadmap_progress', JSON.stringify(completedTasks));
+            updateProgressUI();
+            renderWeek(currentTab);
+        }
+
+        async function renderWeek(weekKey) {
+            const data = roadmapData[weekKey];
+            if (!data) return;
+
+            const container = document.getElementById('weekContentArea');
+            const tasksHtml = data.tasks.map(task => {
+                const isChecked = !!completedTasks[task.id];
+                return `
+                    <div onclick="toggleTask('${task.id}')" class="cursor-pointer group p-4 rounded-xl border transition-all ${
+                        isChecked
+                        ? 'bg-emerald-500/5 border-emerald-500/40 dark:bg-emerald-950/20'
+                        : 'bg-slate-50/70 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 hover:border-amber-500/50'
+                    }">
+                        <div class="flex items-start gap-3.5">
+                            <div class="mt-0.5 w-5 h-5 rounded-md flex items-center justify-center border transition shrink-0 ${
+                                isChecked
+                                ? 'bg-emerald-500 border-emerald-500 text-white'
+                                : 'border-slate-400 dark:border-slate-600 group-hover:border-amber-500'
+                            }">
+                                ${isChecked ? '<i class="fa-solid fa-check text-xs"></i>' : ''}
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                                        ${task.day}
+                                    </span>
+                                    ${isChecked ? '<span class="text-xs font-medium text-emerald-600 dark:text-emerald-400">เสร็จสิ้นแล้ว</span>' : ''}
+                                </div>
+                                <h4 class="font-bold text-sm sm:text-base ${isChecked ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-white'}">
+                                    ${task.topic}
+                                </h4>
+                                <ul class="mt-2 space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                                    ${task.subtopics.map(sub => `
+                                        <li class="flex items-start gap-2">
+                                            <span class="text-amber-500 mt-1">•</span>
+                                            <span>${sub}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const resourcesHtml = data.resources.map(res => `
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="font-bold text-sm text-slate-900 dark:text-white">${res.name}</span>
+                            <span class="px-2 py-0.5 text-[11px] font-medium rounded-full bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/20 shrink-0">
+                                ${res.tag}
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${res.detail}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <!-- Week Header Card -->
+                    <div class="rounded-2xl p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div>
+                                <div class="inline-flex items-center gap-2 text-xs font-semibold text-rose-700 dark:text-rose-400 mb-1">
+                                    <i class="fa-regular fa-calendar-check"></i> ${data.hours}
+                                </div>
+                                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">${data.title}</h2>
+                                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">${data.subtitle}</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 md:max-w-xs shrink-0">
+                                <div class="text-xs font-bold text-amber-700 dark:text-amber-400 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-bullseye"></i> ผลลัพธ์ปลายสัปดาห์ (Deliverable)
+                                </div>
+                                <div class="text-sm font-bold text-slate-900 dark:text-white mt-1">${data.deliverableTitle}</div>
+                            </div>
+                        </div>
+
+                        <!-- Gemini Tip Banner -->
+                        <div class="mt-5 p-3.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 flex items-start gap-3 text-xs sm:text-sm">
+                            <i class="fa-solid fa-sparkles text-amber-500 text-base mt-0.5 shrink-0"></i>
+                            <div class="text-slate-700 dark:text-slate-300">
+                                <strong class="text-slate-900 dark:text-white">วิธีใช้ Gemini AI Pro ประจำสัปดาห์:</strong> ${data.geminiTip}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Grid: Checklist (Left) + Resources & Deliverable Detail (Right) -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-7 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-list-check text-amber-500"></i> แผนการเรียนรายวัน (คลิกเพื่อติ๊กจบหัวข้อ)
+                                </h3>
+                            </div>
+                            <div class="space-y-3">
+                                ${tasksHtml}
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 space-y-6">
+                            <!-- Deliverable Box -->
+                            <div class="rounded-2xl p-5 bg-gradient-to-br from-[#4A1525] to-[#1E1B2E] text-white border border-rose-900/60 shadow-sm">
+                                <div class="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-1">
+                                    <i class="fa-solid fa-pen-ruler mr-1"></i> โจทย์ฝึกวาด Diagram สุดสัปดาห์
+                                </div>
+                                <h3 class="text-base font-bold mb-2">${data.deliverableTitle}</h3>
+                                <p class="text-xs sm:text-sm text-rose-100/90 leading-relaxed">
+                                    ${data.deliverableDesc}
+                                </p>
+                            </div>
+
+                            <!-- Curated Resources -->
+                            <div class="rounded-2xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                                <h3 class="text-base font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+                                    <i class="fa-solid fa-book-open text-rose-600 dark:text-rose-400"></i> แหล่งศึกษาแนะนำประจำสัปดาห์
+                                </h3>
+                                <div class="space-y-2.5">
+                                    ${resourcesHtml}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mermaid Diagram Viewer & Notion Export -->
+                    <div class="rounded-2xl p-5 sm:p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-diagram-next text-amber-500"></i> แผนภาพสรุปโครงสร้างประจำสัปดาห์ (Mermaid.js)
+                                </h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                                    สามารถกดปุ่มด้านขวาเพื่อคัดลอกโค้ดไปวางใน Notion (พิมพ์ <code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">/code</code> เลือก Mermaid) หรือ Draw.io ได้ทันที
+                                </p>
+                            </div>
+                            <button onclick="copyMermaidCode('${weekKey}')" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 font-semibold text-xs sm:text-sm hover:opacity-90 transition flex items-center gap-2 self-start sm:self-auto shrink-0">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>คัดลอกโค้ดสำหรับ Notion</span>
+                            </button>
+                        </div>
+                        <div class="mt-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800/80 overflow-x-auto">
+                            <div id="mermaid-render-${weekKey}" class="mermaid flex justify-center min-w-[600px]">
+                                ${data.mermaidCode}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Render Mermaid diagram cleanly
+            try {
+                const element = document.getElementById(`mermaid-render-${weekKey}`);
+                if (element) {
+                    await mermaid.run({ nodes: [element] });
+                }
+            } catch (err) {
+                console.error("Mermaid render error:", err);
+            }
+        }
+
+        function switchTab(tabId) {
+            currentTab = tabId;
+
+            // Update tab button styles
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.id === `tab-${tabId}`) {
+                    if (tabId === 'sandbox') {
+                        btn.className = "tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-amber-500 text-slate-950 shadow-sm ml-auto";
+                    } else {
+                        btn.className = "tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-[#7A1C38] text-white shadow-sm";
+                    }
+                } else {
+                    if (btn.id === 'tab-sandbox') {
+                        btn.className = "tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/40 hover:bg-amber-500/20 ml-auto";
+                    } else {
+                        btn.className = "tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50";
+                    }
+                }
+            });
+
+            const weekArea = document.getElementById('weekContentArea');
+            const sandboxArea = document.getElementById('sandboxContentArea');
+
+            if (tabId === 'sandbox') {
+                weekArea.classList.add('hidden');
+                sandboxArea.classList.remove('hidden');
+                selectNode('orchestrator');
+            } else {
+                sandboxArea.classList.add('hidden');
+                weekArea.classList.remove('hidden');
+                renderWeek(tabId);
+            }
+        }
+
+        function selectNode(nodeKey) {
+            const info = sandboxNodes[nodeKey];
+            if (!info) return;
+
+            // Highlight selected node
+            document.querySelectorAll('.node-box').forEach(el => {
+                el.classList.remove('node-active', 'ring-2', 'ring-amber-500');
+            });
+            const activeEl = document.getElementById(`node-${nodeKey}`);
+            if (activeEl) {
+                activeEl.classList.add('node-active', 'ring-2', 'ring-amber-500');
+            }
+
+            // Update Inspector Panel
+            document.getElementById('inspectorTitle').textContent = info.title;
+            document.getElementById('inspectorTag').textContent = info.tag;
+            document.getElementById('inspectorDesc').textContent = info.desc;
+            document.getElementById('inspectorControls').innerHTML = info.controls.map(ctrl => `
+                <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-check text-emerald-500 mt-1 shrink-0"></i>
+                    <span>${ctrl}</span>
+                </li>
+            `).join('');
+        }
+
+        function copyMermaidCode(weekKey) {
+            const code = roadmapData[weekKey]?.mermaidCode;
+            if (!code) return;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = code;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('คัดลอกโค้ด Mermaid สำหรับ Notion เรียบร้อยแล้ว!');
+            } catch (err) {
+                showToast('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาลองอีกครั้ง');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // --- 5. Theme & Reset Controls ---
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+
+        themeToggle.addEventListener('click', () => {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            themeIcon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+
+            // Re-initialize mermaid theme and re-render current week if visible
+            mermaid.initialize({
+                startOnLoad: false,
+                theme: isDark ? 'dark' : 'default',
+                securityLevel: 'loose',
+                fontFamily: '"Noto Sans Thai", Inter, sans-serif'
+            });
+            if (currentTab !== 'sandbox') {
+                renderWeek(currentTab);
+            }
+        });
+
+        // Custom inline confirmation for reset (avoiding native confirm())
+        let resetConfirmState = false;
+        let resetTimeout = null;
+        const resetBtn = document.getElementById('resetProgressBtn');
+        resetBtn.addEventListener('click', () => {
+            if (!resetConfirmState) {
+                resetConfirmState = true;
+                resetBtn.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-amber-500"></i> <span>ยืนยันการรีเซ็ต?</span>';
+                resetBtn.classList.add('border-amber-500');
+                resetTimeout = setTimeout(() => {
+                    resetConfirmState = false;
+                    resetBtn.innerHTML = '<i class="fa-solid fa-rotate-left"></i> <span class="hidden sm:inline">รีเซ็ต</span>';
+                    resetBtn.classList.remove('border-amber-500');
+                }, 3500);
+            } else {
+                clearTimeout(resetTimeout);
+                resetConfirmState = false;
+                completedTasks = {};
+                localStorage.removeItem('ai_sec_roadmap_progress');
+                resetBtn.innerHTML = '<i class="fa-solid fa-rotate-left"></i> <span class="hidden sm:inline">รีเซ็ต</span>';
+                resetBtn.classList.remove('border-amber-500');
+                updateProgressUI();
+                if (currentTab !== 'sandbox') {
+                    renderWeek(currentTab);
+                }
+                showToast('รีเซ็ตความคืบหน้าทั้งหมดเรียบร้อยแล้ว');
+            }
+        });
+
+        // --- 6. Initial Boot ---
+        window.addEventListener('DOMContentLoaded', () => {
+            updateProgressUI();
+            switchTab('week1');
+        });
+    </script>
+</body>
+</html>
